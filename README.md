@@ -1,2 +1,42 @@
-# agent-skills
-My personal collection of AI agent skills encoding my own engineering workflows, coding conventions, and spec-driven development (SDD) standards.
+# Agent Skills
+
+A curated collection of reusable AI agent skills, workflows, and engineering conventions designed to keep agentic coding structured, explicit, and deterministic across projects.
+
+## Overview
+
+Rather than relying on ad-hoc prompts or opaque instructions, each skill lives in its own directory with a `SKILL.md` file defining clear rules, inputs, and expected outputs. The repository starts with a Spec-Driven Development (`sdd-workflow`) skill and grows organically as new patterns and automations prove useful in real projects.
+
+## Repository Structure
+
+```text
+agent-skills/
+├── README.md
+└── skills/
+    └── sdd-workflow/
+        └── SKILL.md
+```
+
+## Available Skills
+
+| Skill | Description |
+| :--- | :--- |
+| `sdd-workflow` | Two-tier Spec-Driven Development workflow separating constitutional project docs (`mission.md`, `tech-stack.md`, `roadmap.md`) from iterative feature phases (`spec.md`, implementation, and validation). |
+
+## Installation
+
+Install all skills globally for your agent using `npx skills`:
+
+```bash
+npx skills add charliemc/agent-skills -g -a antigravity
+```
+
+Or install a specific skill:
+
+```bash
+npx skills add charliemc/agent-skills --skill sdd-workflow -g -a antigravity
+```
+
+## Conventions
+
+* **English-first artifacts:** Specifications, documentation, code, comments, and commits are written in English for consistency and clarity.
+* **Explicit over implicit:** Skills favor clear boundaries, testable criteria, and predictable execution over hidden magic.
