@@ -24,7 +24,7 @@ agent-skills/
 | Skill | Source | Description |
 | :--- | :--- | :--- |
 | `sdd-workflow` | `charliemc/agent-skills` | Two-tier Spec-Driven Development workflow separating constitutional project docs (`mission.md`, `tech-stack.md`, `roadmap.md`) from iterative feature phases (`spec.md`, implementation, and validation). |
-| `pr` | `charliemc/agent-skills` | Pull request lifecycle on GitHub through four subcommands: `open`, `address` (apply and answer review comments), `watch` (react to review, CI and merge events) and `merge` (squash with a commit-list body, on the user's request only). Used by `sdd-workflow` (Delivery). |
+| `pr` | `charliemc/agent-skills` | Pull request lifecycle on GitHub through four subcommands: `open`, `address` (apply and answer review comments), `watch` (react to review, CI and merge events) and `merge` (squash with a commit-list body, once the user approves). Used by `sdd-workflow` (Delivery). |
 
 ## Third-party Skills Used
 

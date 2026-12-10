@@ -1,6 +1,11 @@
 # pr merge
 
-Squash-merges the pull request and cleans up. Run it only when the user explicitly asks to merge, in their own message: a passing review or green CI is not a request.
+Squash-merges the pull request and cleans up. It runs in two cases only:
+
+- `watch` finds the pull request **ready to merge**: the user approved it. Their approval is their request to merge.
+- The user asks to merge in their own message.
+
+Green CI alone, or an approval from the agent identity, is never a request to merge.
 
 ## Steps
 

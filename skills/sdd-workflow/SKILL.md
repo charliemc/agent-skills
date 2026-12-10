@@ -120,7 +120,7 @@ Every change reaches `main` through a pull request. Each Feature Phase or sub-ph
 - **Steps:**
   1. Push the branch and open the pull request with `pr open`, which also starts `pr watch` to wait for the review.
   2. The user reviews it. Address every review comment with `pr address`, which pushes and waits for CI. Repeat until the user approves.
-  3. Merge only when the user asks for it, with the user's approval and green CI, using `pr merge`. `main` receives one squashed commit per pull request.
+  3. The user's approval is the request to merge: once the pull request is approved and CI is green, `pr watch` merges it with `pr merge`. `main` receives one squashed commit per pull request.
 - **Done when:** The pull request is merged and the local `main` is up to date.
 
 ## Stage 2: Replanning

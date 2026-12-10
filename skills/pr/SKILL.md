@@ -4,7 +4,7 @@ description: >-
   Pull request lifecycle on GitHub through four subcommands: open, address, watch
   and merge. Use when opening a pull request, applying and answering review
   comments, waiting for a review or CI, or merging a pull request the user has
-  asked to merge.
+  approved or asked to merge.
 ---
 
 # Pull Request
@@ -16,7 +16,7 @@ Drives one pull request from opening to merge. It is meant for projects with CI 
 | `open` | The branch is ready and the user agreed to open the pull request | [open.md](references/open.md) |
 | `address` | The user left review comments | [address.md](references/address.md) |
 | `watch` | Waiting for a review, CI, or the merge | [watch.md](references/watch.md) |
-| `merge` | Only when the user explicitly asks to merge, in their own message | [merge.md](references/merge.md) |
+| `merge` | `watch` finds the pull request ready to merge after the user's approval, or the user asks to merge in their own message | [merge.md](references/merge.md) |
 
 ## Rules for every subcommand
 

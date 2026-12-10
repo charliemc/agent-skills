@@ -23,12 +23,25 @@ env -u GH_CONFIG_DIR gh event listen \
 
 1. Start the listener.
 2. When it exits, read the current state and react:
-   - **Review submitted by someone other than the agent identity**: run [address](address.md).
-   - **Check suite failed**: read the failing log (`gh run view --log-failed`), and report the cause to the user. The fix waits for the user, unless `address` is waiting on this CI run.
+   - **Review submitted by someone other than the agent identity**:
+     - `CHANGES_REQUESTED` or `COMMENTED`: run [address](address.md).
+     - `APPROVED` with no comments: run [merge](merge.md) when the pull request is ready to merge. If CI is still running, wait for its event.
+     - `APPROVED` with comments: read them. A comment that asks for a change in this pull request (when unsure, treat it as one): run [address](address.md) and wait for a new approval. A note for later work: reply that it is noted, and run [merge](merge.md) when the pull request is ready to merge. Report the note to the user with the merge.
+   - **Check suite succeeded**: run [merge](merge.md) when the pull request is ready to merge.
+   - **Check suite failed**: read the failing log (`gh run view --log-failed`), and report the cause to the user. The fix waits for the user, unless `address` is waiting on this CI run. Do not merge.
    - **Merge conflict**: report it to the user.
    - **Merged or closed**: report it and stop listening.
    - **Timeout, or a duplicate with no change in state**: nothing to do.
 3. Unless the pull request is merged or closed, return to step 1.
+
+## Ready to merge
+
+The pull request is ready to merge when all of these hold:
+
+- `reviewDecision` is `APPROVED`;
+- a reviewer other than the agent identity submitted an `APPROVED` review on the current head commit (its `commit_id` from `gh api repos/{owner}/{repo}/pulls/{number}/reviews` matches `headRefOid`), so an approval given before an `address` push does not count;
+- every comment asking for a change has been addressed;
+- at least one check exists, and every check passed or was skipped.
 
 **Done when:** the pull request is merged or closed, or the user asks to stop.
 
