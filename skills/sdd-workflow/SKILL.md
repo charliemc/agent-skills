@@ -116,7 +116,7 @@ Validation scales with project maturity:
 
 Every change reaches `main` through a pull request. Each Feature Phase or sub-phase has exactly one, carrying its spec, its code and its closing updates. Changes outside a phase use a `fix/<name>` or `docs/<name>` branch and follow the same rules.
 
-- **Commits:** Conventional Commits (`feat:`, `fix:`, `test:`, `docs:`, `chore:`, `refactor:`).
+- **Commits:** the repository's commit convention; Conventional Commits (`feat:`, `fix:`, `test:`, `docs:`, `chore:`, `refactor:`).
 - **Steps:**
   1. Push the branch and open the pull request with `pr open`, which also starts `pr watch` to wait for the review.
   2. The user reviews it. Address every review comment with `pr address`, which pushes and waits for CI. Repeat until the user approves.

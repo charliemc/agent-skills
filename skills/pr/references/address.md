@@ -12,7 +12,7 @@ Applies and answers the review comments on the pull request of the current branc
    - **Direct fix**: bounded, and the code change is clear and immediate (rename, move a file, reorder, remove a comment, drop a test).
    - **Decision**: it needs a choice between options, a longer debate, an open-ended solution, or is deferred to later work.
    - **Question**: it asks for an explanation and needs no change.
-3. **Apply** every direct fix. Commit by logical change, each commit with a Conventional Commits subject. Decision comments change no code.
+3. **Apply** every direct fix. Commit by logical change, each commit subject in the repository's commit convention (default: Conventional Commits). Decision comments change no code.
 4. **Validate** locally by running the same checks CI runs: read them from the CI workflow files, or, without CI, run the project's test and lint scripts. Fix any failure before going on.
 5. **Push.**
 6. **Reply** in every thread, as the agent identity, with no prefix:

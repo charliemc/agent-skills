@@ -9,7 +9,7 @@ Squash-merges the pull request and cleans up. Run it only when the user explicit
    - at least one check exists, and every check passed or was skipped.
 
    If a gate fails, including a pull request with no checks at all, report it and stop.
-2. **Build the squash message**:
+2. **Build the squash message.** Follow the squash format in `CONTRIBUTING.md` when it defines one. Otherwise, by default:
    - subject: the pull request title followed by ` (#<number>)`;
    - body: one `- <subject>` line per branch commit, in order, from `gh pr view --json commits`.
 3. **Merge** with `gh pr merge <number> --squash --subject ... --body-file - --delete-branch`. This deletes the remote and local branch.

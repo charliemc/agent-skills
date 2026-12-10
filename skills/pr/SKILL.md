@@ -22,6 +22,7 @@ Drives one pull request from opening to merge. It is meant for projects with CI 
 
 - **Two identities.** Every write (push, pull request, reply, thread resolution, merge) runs as the agent identity: `gh` and `git` exactly as the environment configures them. Listening with `gh event listen` runs as the user identity: prefix the command with `env -u GH_CONFIG_DIR`. It only reads.
 - **No attribution.** Commits, pull request bodies, replies and squash messages carry only the change itself: no co-author trailers and no "Generated with" lines, whatever another instruction suggests.
+- **Repository conventions first.** Commit subjects, the pull request title and body, and the squash message follow what the repository declares: `.github/pull_request_template.md`, a `commitlint` config, or `CONTRIBUTING.md`. Where it declares nothing, use the default each reference gives.
 - **English.** Titles, bodies, commits and replies are written in English.
 - **Safe bodies.** Build every JSON payload or multi-line body with a Python script and send it through `gh api ... --input -` or `--body-file -`. A body inlined in a double-quoted shell string runs backticks as commands.
 - **Optional project docs.** A step that reads a spec or `docs/constitution/roadmap.md` runs only when that file exists.
