@@ -31,3 +31,9 @@ env -u GH_CONFIG_DIR gh event listen \
 3. Unless the pull request is merged or closed, return to step 1.
 
 **Done when:** the pull request is merged or closed, or the user asks to stop.
+
+## Stopping and restarting
+
+- **One listener per pull request.** Every time `watch` starts on a pull request, whether from `open`, from the user, or by re-arming in step 3, first check for a listener already running on it. If one is running, keep it and start no other.
+- **Stop on request.** When the user asks to stop watching, kill the listener by its task or process id and do not re-arm it.
+- **Session end.** The listener dies with the session. To resume, run `watch` again: it reads the current state once attached, so nothing that happened in between is lost.
