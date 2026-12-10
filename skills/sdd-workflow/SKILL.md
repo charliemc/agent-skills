@@ -15,7 +15,7 @@ Lightweight, iterative Spec-Driven Development workflow built on human–agent c
 ## Core Rules
 
 - **Agent-agnostic governance:** Keep all project governance, specs, and planning in plain Markdown under `docs/` so any agent or human can continue work seamlessly across tools.
-- **Language split:** Converse, interview, brainstorm, and review with the user in **Spanish** (unless they explicitly switch language). Write **every persistent repository artifact**—`mission.md`, `tech-stack.md`, `roadmap.md`, `spec.md`, source code, tests, code comments, and commit messages—strictly in **English**.
+- **English artifacts:** Write **every persistent repository artifact** (`mission.md`, `tech-stack.md`, `roadmap.md`, `spec.md`, source code, tests, code comments, commit messages and pull requests) strictly in **English**. Converse with the user in their preferred language.
 - **Agreements in their natural home:** Record every agreed decision directly in its matching document (`mission.md` for product/domain, `tech-stack.md` for engineering/ADRs, `roadmap.md` for scope/priority, `spec.md` for feature behavior) so future phases inherit the full context.
 - **Vertical incremental delivery:** Analyze scope as **Functional Blocks**, then implement one small **Feature Phase** (`fp-XX-<name>`) at a time—a single user story or *tracer bullet* vertical slice from spec to validated code.
 - **Ask, never assume:** The user makes every design decision. Before writing a spec or code, list each decision not explicitly agreed (however small: a database constraint, an error format, a CLI flag), briefly explain any unfamiliar concept, give a recommendation, and ask. Never settle a detail alone and report it afterwards.
@@ -63,7 +63,7 @@ Inspect `docs/constitution/` and `docs/features/` before acting:
 **Goal:** Establish baseline `docs/constitution/` context before feature work begins.
 
 1. Read any existing repository docs and code first.
-2. Interview the user with the `grilling` skill, in Spanish, across three areas, challenging assumptions and surfacing gaps:
+2. Interview the user with the `grilling` skill across three areas, challenging assumptions and surfacing gaps:
    - **Product (`mission.md`):** vision, problem, target audience, MVP boundaries, domain vocabulary, and business rules.
    - **Engineering (`tech-stack.md`):** tech stack, architecture patterns, code style, testing strategy, technical constraints, and ADRs, limited to what is specific to this project.
    - **Planning (`roadmap.md`):** Functional Blocks broken down into small, dependency-ordered vertical Feature Phases (`fp-01-<name>`, `fp-02-<name>`, ...).
@@ -86,7 +86,7 @@ Execute one `fp-XX-<name>` vertical slice through four sequential steps. A **sub
 - **Inputs:** `docs/constitution/mission.md`, `tech-stack.md`, and the target phase entry in `roadmap.md`.
 - **Steps:**
   0. Create the phase branch `feat/fp-XX-<name>` from an up-to-date `main`. The spec is its first commit.
-  1. Interview the user with the `grilling` skill, in Spanish, scoped strictly to this Feature Phase, to resolve user flows, edge cases, and acceptance boundaries.
+  1. Interview the user with the `grilling` skill, scoped strictly to this Feature Phase, to resolve user flows, edge cases, and acceptance boundaries.
   2. Draft `docs/features/fp-XX-<name>/spec.md` in English with concrete flows, edge cases, and testable acceptance criteria.
   3. Size the slice: if it exceeds one reviewable pull request, propose a sub-phase split to the user and, once agreed, restructure into `overview.md` plus one spec per sub-phase.
   4. Confirm the spec(s) with the user before writing code.
@@ -96,9 +96,8 @@ Execute one `fp-XX-<name>` vertical slice through four sequential steps. A **sub
 
 - **Inputs:** `docs/features/fp-XX-<name>/spec.md` and `docs/constitution/tech-stack.md`.
 - **Steps:**
-  1. Build the vertical slice test-first with the `tdd` skill.
-  2. Follow the project's technical conventions: `tech-stack.md`, plus a conventions skill when one is installed.
-  3. Consult the user in Spanish whenever an unforeseen design trade-off arises during implementation.
+  1. Identify the technical areas the slice touches (e.g. backend, frontend) and follow each area's implementation skill when installed, plus `tech-stack.md`. The area skill defines how to build and test in that area.
+  2. Build test-first with the `tdd` skill, unless the spec records an agreed exception (e.g. a throwaway prototype).
 - **Done when:** Every acceptance criterion in `spec.md` is implemented end-to-end across the slice with passing tests and code that follows the project's technical conventions.
 
 ### 3. Validation
@@ -109,7 +108,7 @@ Validation scales with project maturity:
 2. **Test suite:** Run the full unit and integration test suite and verify every test passes.
 3. **Local end-to-end check** *(once a minimal end-to-end flow exists)*: Boot the application/services locally and verify the complete flow end-to-end.
 4. **Closing updates:** On the phase branch, update `roadmap.md` with the phase (or sub-phase) status and any priority, scope, or dependency adjustments for upcoming phases. Propagate newly discovered business rules or domain terms into `mission.md`, and new technical constraints or ADRs into `tech-stack.md`.
-5. Report findings and deviations to the user in Spanish.
+5. Report findings and deviations to the user.
 
 **Done when:** All deviations are resolved, the full test suite passes (plus local e2e verification once available), the closing updates are committed, and the user agrees to open the pull request.
 
@@ -128,7 +127,7 @@ Every change reaches `main` through a pull request. Each Feature Phase or sub-ph
 
 **Trigger:** Right after a Feature Phase pull request is merged, before starting the next `fp-XX`.
 
-1. Review the updated `roadmap.md` with the user in Spanish and agree on the next Feature Phase.
+1. Review the updated `roadmap.md` with the user and agree on the next Feature Phase.
 2. Stop. Start the next phase only when the user says so.
 
 **Done when:** The next Feature Phase is agreed.
