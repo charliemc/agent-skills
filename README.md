@@ -39,17 +39,25 @@ Skills from other authors that the skills in this repository call. They are not 
 
 ## Installation
 
-Install all skills globally for your agent using `npx skills`:
+Install all skills globally using `npx skills`:
 
 ```bash
-npx skills add charliemc/agent-skills -g -a antigravity
+npx skills add charliemc/agent-skills -g
 ```
 
 Or install a specific skill:
 
 ```bash
-npx skills add charliemc/agent-skills --skill sdd-workflow -g -a antigravity
+npx skills add charliemc/agent-skills --skill sdd-workflow -g
 ```
+
+Install the third-party skills they use:
+
+```bash
+npx skills add mattpocock/skills --skill grilling tdd code-review codebase-design -g
+```
+
+Without `-a`, the CLI installs for the agents it detects, or the ones you picked last time. Pass `-a` to choose them: one or more separated by spaces (`-a claude-code antigravity`), or `-a '*'` for every supported agent.
 
 ## Conventions
 
