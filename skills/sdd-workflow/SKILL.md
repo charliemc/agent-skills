@@ -4,8 +4,8 @@ description: >-
   Spec-Driven Development (SDD) workflow for agent-agnostic repositories. Use when
   bootstrapping or updating docs/constitution/ (mission.md, tech-stack.md,
   roadmap.md), planning a Feature Phase spec (docs/features/fp-XX-*/spec.md),
-  implementing a vertical slice via TDD, or running validation and replanning
-  between phases.
+  implementing a vertical slice via TDD, validating and delivering it through a
+  pull request, or replanning between phases.
 ---
 
 # SDD Workflow
@@ -15,9 +15,13 @@ Lightweight, iterative Spec-Driven Development workflow built on human–agent c
 ## Core Rules
 
 - **Agent-agnostic governance:** Keep all project governance, specs, and planning in plain Markdown under `docs/` so any agent or human can continue work seamlessly across tools.
-- **Language split:** Converse, interview, brainstorm, and review with the user in **Spanish** (unless they explicitly switch language). Write **every persistent repository artifact**—`mission.md`, `tech-stack.md`, `roadmap.md`, `spec.md`, source code, tests, code comments, and commit messages—strictly in **English**.
+- **English artifacts:** Write **every persistent repository artifact** (`mission.md`, `tech-stack.md`, `roadmap.md`, `spec.md`, source code, tests, code comments, commit messages and pull requests) strictly in **English**. Converse with the user in their preferred language.
 - **Agreements in their natural home:** Record every agreed decision directly in its matching document (`mission.md` for product/domain, `tech-stack.md` for engineering/ADRs, `roadmap.md` for scope/priority, `spec.md` for feature behavior) so future phases inherit the full context.
 - **Vertical incremental delivery:** Analyze scope as **Functional Blocks**, then implement one small **Feature Phase** (`fp-XX-<name>`) at a time—a single user story or *tracer bullet* vertical slice from spec to validated code.
+- **Ask, never assume:** The user makes every design decision. Before writing a spec or code, list each decision not explicitly agreed (however small: a database constraint, an error format, a CLI flag), briefly explain any unfamiliar concept, give a recommendation, and ask. Never settle a detail alone and report it afterwards.
+- **Surface structural choices:** When planning, name each non-obvious structural choice (a new layer, abstraction, dependency or split), explain why it is or is not needed, and recommend the simplest option that still holds up.
+- **Only what is needed now:** Each Feature Phase adds only what its own behavior uses. Anything meant for a later phase goes into that phase's spec, not into the code ahead of time. Temporary tooling stays minimal.
+- **Stop between steps:** After a step the user must review (a spec, a phase, a merge), report the result and stop. Start the next step only when the user says so.
 
 ## Repository Structure
 
@@ -26,7 +30,7 @@ Lightweight, iterative Spec-Driven Development workflow built on human–agent c
 ├── docs/
 │   ├── constitution/
 │   │   ├── mission.md        # WHY: vision, problem, audience, MVP scope, domain agreements
-│   │   ├── tech-stack.md     # HOW: stack, architecture, style, testing strategy, ADRs, constraints
+│   │   ├── tech-stack.md     # HOW: this project's technical decisions, ADRs, constraints
 │   │   └── roadmap.md        # WHAT & WHEN: Functional Blocks -> dependency-ordered Feature Phases
 │   └── features/
 │       ├── fp-XX-<name>/
@@ -35,13 +39,13 @@ Lightweight, iterative Spec-Driven Development workflow built on human–agent c
 │           ├── overview.md   # Phase objective, sub-phase breakdown, phase-wide out-of-scope
 │           └── fp-YYa-<name>/
 │               └── spec.md   # Sub-phase plan, flows, edge cases, acceptance criteria
-└── src/                      # Source code and tests
+└── ...                       # Project code; its layout is a technical decision, outside this workflow
 ```
 
 | Document | Formalizes | Captures |
 | :--- | :--- | :--- |
 | `docs/constitution/mission.md` | **WHY** — vision, problem, target audience, explicit MVP in/out boundaries | Product agreements, business rules, ubiquitous domain language |
-| `docs/constitution/tech-stack.md` | **HOW** — stack, architecture patterns, code style, testing strategy, English-only artifact rule | Engineering decisions (lightweight ADRs) and known technical constraints |
+| `docs/constitution/tech-stack.md` | **HOW** — this project's stack, architecture, code style and testing strategy. Only project-specific technical decisions: process (branches, pull requests, commits) is defined by this workflow and not repeated here | Engineering decisions (lightweight ADRs) and known technical constraints |
 | `docs/constitution/roadmap.md` | **WHAT & WHEN** — Functional Blocks decomposed into dependency-ordered Feature Phases (`fp-01-...`) | Prioritization, scope cuts, phase ordering, current status |
 | `docs/features/fp-XX-<name>/spec.md` | **SLICE** — concrete behavior for one Feature Phase (or one sub-phase, at `fp-XX-<name>/fp-XXa-<name>/spec.md`) | User flows, edge cases, testable acceptance criteria |
 | `docs/features/fp-XX-<name>/overview.md` | **PHASE MAP** — only for a phase split into sub-phases | Phase objective, ordered sub-phases with links, out-of-scope items shared by all sub-phases |
@@ -51,17 +55,17 @@ Lightweight, iterative Spec-Driven Development workflow built on human–agent c
 Inspect `docs/constitution/` and `docs/features/` before acting:
 
 1. **Constitution missing or incomplete** → run **Stage 0: Constitution**.
-2. **Constitution ready, working on a Feature Phase (`fp-XX`)** → enter **Stage 1: Feature Phase** at the active step (`Specification` → `Implementation` → `Validation`).
-3. **Feature Phase validated, preparing the next phase** → run **Stage 2: Replanning**.
+2. **Constitution ready, working on a Feature Phase (`fp-XX`)** → enter **Stage 1: Feature Phase** at the active step (`Specification` → `Implementation` → `Validation` → `Delivery`).
+3. **Feature Phase merged, preparing the next phase** → run **Stage 2: Replanning**.
 
 ## Stage 0: Constitution
 
 **Goal:** Establish baseline `docs/constitution/` context before feature work begins.
 
 1. Read any existing repository docs and code first.
-2. Interview the user step by step in Spanish across three areas, challenging assumptions and surfacing gaps:
+2. Interview the user with the `grilling` skill across three areas, challenging assumptions and surfacing gaps:
    - **Product (`mission.md`):** vision, problem, target audience, MVP boundaries, domain vocabulary, and business rules.
-   - **Engineering (`tech-stack.md`):** tech stack, architecture patterns, code style, testing strategy, technical constraints, ADRs, and the English-only repository rule.
+   - **Engineering (`tech-stack.md`):** tech stack, architecture patterns, code style, testing strategy, technical constraints, and ADRs, limited to what is specific to this project.
    - **Planning (`roadmap.md`):** Functional Blocks broken down into small, dependency-ordered vertical Feature Phases (`fp-01-<name>`, `fp-02-<name>`, ...).
 3. Draft `mission.md`, `tech-stack.md`, and `roadmap.md` in English under `docs/constitution/` and review them with the user.
 
@@ -69,7 +73,7 @@ Inspect `docs/constitution/` and `docs/features/` before acting:
 
 ## Stage 1: Feature Phase
 
-Execute one `fp-XX-<name>` vertical slice through three sequential steps. A **sub-phase** (`fp-XXa-<name>`) is a Feature Phase in its own right: it runs all three steps on its own spec, branch and pull request.
+Execute one `fp-XX-<name>` vertical slice through four sequential steps. A **sub-phase** (`fp-XXa-<name>`) is a Feature Phase in its own right: it runs all four steps on its own spec, branch and pull request.
 
 **Sub-phases.** When a phase is too large for one reviewable pull request, split it into dependency-ordered vertical sub-phases, each delivering something runnable on its own (e.g. provision → login → protected route), never a horizontal layer:
 
@@ -81,7 +85,8 @@ Execute one `fp-XX-<name>` vertical slice through three sequential steps. A **su
 
 - **Inputs:** `docs/constitution/mission.md`, `tech-stack.md`, and the target phase entry in `roadmap.md`.
 - **Steps:**
-  1. Run a focused interview in Spanish scoped strictly to this Feature Phase to resolve user flows, edge cases, and acceptance boundaries.
+  0. Create the phase branch `feat/fp-XX-<name>` from an up-to-date `main`. The spec is its first commit.
+  1. Interview the user with the `grilling` skill, scoped strictly to this Feature Phase, to resolve user flows, edge cases, and acceptance boundaries.
   2. Draft `docs/features/fp-XX-<name>/spec.md` in English with concrete flows, edge cases, and testable acceptance criteria.
   3. Size the slice: if it exceeds one reviewable pull request, propose a sub-phase split to the user and, once agreed, restructure into `overview.md` plus one spec per sub-phase.
   4. Confirm the spec(s) with the user before writing code.
@@ -91,41 +96,58 @@ Execute one `fp-XX-<name>` vertical slice through three sequential steps. A **su
 
 - **Inputs:** `docs/features/fp-XX-<name>/spec.md` and `docs/constitution/tech-stack.md`.
 - **Steps:**
-  1. Build the vertical slice incrementally using **Red-Green-Refactor** (TDD): write failing tests first, implement minimal passing code, then refactor.
-  2. Follow the architecture, patterns, and code style in `tech-stack.md`, keeping all code, tests, comments, and commits in English.
-  3. Consult the user in Spanish whenever an unforeseen design trade-off arises during implementation.
-- **Done when:** Every acceptance criterion in `spec.md` is implemented end-to-end across the slice with passing tests and clean English code conforming to `tech-stack.md`.
+  1. Identify the technical areas the slice touches (e.g. backend, frontend) and follow each area's implementation skill when installed, plus `tech-stack.md`. The area skill defines how to build and test in that area.
+  2. Build test-first with the `tdd` skill, unless the spec records an agreed exception (e.g. a throwaway prototype).
+- **Done when:** Every acceptance criterion in `spec.md` is implemented end-to-end across the slice with passing tests and code that follows the project's technical conventions.
 
 ### 3. Validation
 
 Validation scales with project maturity:
 
-1. **Code review:** Audit the implementation against `spec.md` and `tech-stack.md`, explicitly verifying that all code, comments, tests, and docs are in English.
+1. **Code review:** Review the implementation with the `code-review` skill, against `spec.md` and the project's technical conventions.
 2. **Test suite:** Run the full unit and integration test suite and verify every test passes.
 3. **Local end-to-end check** *(once a minimal end-to-end flow exists)*: Boot the application/services locally and verify the complete flow end-to-end.
-4. Report findings and deviations to the user in Spanish for phase sign-off.
+4. **Closing updates:** On the phase branch, update `roadmap.md` with the phase (or sub-phase) status and any priority, scope, or dependency adjustments for upcoming phases. Propagate newly discovered business rules or domain terms into `mission.md`, and new technical constraints or ADRs into `tech-stack.md`.
+5. Report findings and deviations to the user.
 
-**Done when:** All deviations are resolved, English-only compliance is verified, the full test suite passes (plus local e2e verification once available), and the user approves closing `fp-XX`.
+**Done when:** All deviations are resolved, the full test suite passes (plus local e2e verification once available), the closing updates are committed, and the user agrees to open the pull request.
+
+### 4. Delivery
+
+Every change reaches `main` through a pull request. Each Feature Phase or sub-phase has exactly one, carrying its spec, its code and its closing updates. Changes outside a phase use a `fix/<name>` or `docs/<name>` branch and follow the same rules.
+
+- **Commits:** Conventional Commits (`feat:`, `fix:`, `test:`, `docs:`, `chore:`, `refactor:`).
+- **Steps:**
+  1. Push the branch and open the pull request.
+  2. The user reviews it. Address every review comment, then push and wait for CI. Repeat until the user approves.
+  3. Merge only when the user asks for it, with the user's approval and green CI. `main` receives one squashed commit per pull request.
+- **Done when:** The pull request is merged and the local `main` is up to date.
 
 ## Stage 2: Replanning
 
-**Trigger:** Immediately after a Feature Phase passes Validation and before starting the next `fp-XX`.
+**Trigger:** Right after a Feature Phase pull request is merged, before starting the next `fp-XX`.
 
-1. Update `docs/constitution/roadmap.md` in English with the completed phase (or sub-phase) status and any priority, scope, or dependency adjustments for upcoming phases.
-2. Propagate newly discovered business rules or domain terms into `docs/constitution/mission.md`, and new technical constraints or ADRs into `docs/constitution/tech-stack.md` (in English).
-3. Review the updated roadmap with the user in Spanish and confirm the next Feature Phase.
+1. Review the updated `roadmap.md` with the user and agree on the next Feature Phase.
+2. Stop. Start the next phase only when the user says so.
 
-**Done when:** `roadmap.md` and any affected constitutional docs reflect current reality in English and the next Feature Phase is agreed.
+**Done when:** The next Feature Phase is agreed.
 
-## Companion Skills (Optional)
+## Required Skills
 
-When installed in the environment, pair this workflow with specialized skills per artifact or stage:
+The workflow calls these skills at the steps named above. If one is missing, tell the user and stop instead of improvising the step.
 
-| Stage / Artifact | Companion Skills |
-| :--- | :--- |
-| `mission.md` | `grill-me` |
-| `tech-stack.md` | `grill-with-docs`, `domain-modeling` |
-| `roadmap.md` | `to-tickets` *(adapted to Markdown)* |
-| `spec.md` | `grill-me`, `to-spec`, `prototype` *(UI exploration)* |
-| Implementation | `implement-spec`, `tdd`, `codebase-design` |
-| Validation & Replanning | `code-review`, `handoff` *(across sessions/agents)* |
+| Stage | Skill | Source |
+| :--- | :--- | :--- |
+| Constitution, Specification | `grilling` | `mattpocock/skills` |
+| Implementation | `tdd` | `mattpocock/skills` |
+| Validation | `code-review` | `mattpocock/skills` |
+| *Dependency of `tdd`* | `codebase-design` | `mattpocock/skills` |
+
+Install them globally:
+
+```bash
+npx skills add mattpocock/skills --skill grilling -g
+npx skills add mattpocock/skills --skill tdd -g
+npx skills add mattpocock/skills --skill code-review -g
+npx skills add mattpocock/skills --skill codebase-design -g
+```

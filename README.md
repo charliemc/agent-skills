@@ -18,9 +18,20 @@ agent-skills/
 
 ## Available Skills
 
-| Skill | Description |
-| :--- | :--- |
-| `sdd-workflow` | Two-tier Spec-Driven Development workflow separating constitutional project docs (`mission.md`, `tech-stack.md`, `roadmap.md`) from iterative feature phases (`spec.md`, implementation, and validation). |
+| Skill | Source | Description |
+| :--- | :--- | :--- |
+| `sdd-workflow` | `charliemc/agent-skills` | Two-tier Spec-Driven Development workflow separating constitutional project docs (`mission.md`, `tech-stack.md`, `roadmap.md`) from iterative feature phases (`spec.md`, implementation, and validation). |
+
+## Third-party Skills Used
+
+Skills from other authors that the skills in this repository call. They are not stored here; install them from their source.
+
+| Skill | Source | Used by |
+| :--- | :--- | :--- |
+| `grilling` | `mattpocock/skills` | `sdd-workflow` (Constitution, Specification) |
+| `tdd` | `mattpocock/skills` | `sdd-workflow` (Implementation) |
+| `code-review` | `mattpocock/skills` | `sdd-workflow` (Validation) |
+| `codebase-design` | `mattpocock/skills` | `tdd` |
 
 ## Installation
 
