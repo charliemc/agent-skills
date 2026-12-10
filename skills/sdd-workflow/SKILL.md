@@ -116,11 +116,11 @@ Validation scales with project maturity:
 
 Every change reaches `main` through a pull request. Each Feature Phase or sub-phase has exactly one, carrying its spec, its code and its closing updates. Changes outside a phase use a `fix/<name>` or `docs/<name>` branch and follow the same rules.
 
-- **Commits:** Conventional Commits (`feat:`, `fix:`, `test:`, `docs:`, `chore:`, `refactor:`).
+- **Commits:** the repository's commit convention; Conventional Commits (`feat:`, `fix:`, `test:`, `docs:`, `chore:`, `refactor:`).
 - **Steps:**
-  1. Push the branch and open the pull request.
-  2. The user reviews it. Address every review comment, then push and wait for CI. Repeat until the user approves.
-  3. Merge only when the user asks for it, with the user's approval and green CI. `main` receives one squashed commit per pull request.
+  1. Push the branch and open the pull request with `pr open`, which also starts `pr watch` to wait for the review.
+  2. The user reviews it. Address every review comment with `pr address`, which pushes and waits for CI. Repeat until the user approves.
+  3. Merge only when the user asks for it, with the user's approval and green CI, using `pr merge`. `main` receives one squashed commit per pull request.
 - **Done when:** The pull request is merged and the local `main` is up to date.
 
 ## Stage 2: Replanning
@@ -141,6 +141,7 @@ The workflow calls these skills at the steps named above. If one is missing, tel
 | Constitution, Specification | `grilling` | `mattpocock/skills` |
 | Implementation | `tdd` | `mattpocock/skills` |
 | Validation | `code-review` | `mattpocock/skills` |
+| Delivery | `pr` | `charliemc/agent-skills` |
 | *Dependency of `tdd`* | `codebase-design` | `mattpocock/skills` |
 
 Install them globally:
@@ -150,4 +151,5 @@ npx skills add mattpocock/skills --skill grilling -g
 npx skills add mattpocock/skills --skill tdd -g
 npx skills add mattpocock/skills --skill code-review -g
 npx skills add mattpocock/skills --skill codebase-design -g
+npx skills add charliemc/agent-skills --skill pr -g
 ```

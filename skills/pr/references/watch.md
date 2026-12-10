@@ -1,0 +1,39 @@
+# pr watch
+
+Listens to the pull request's events in the background and reacts to each one, until the pull request is merged or closed or the user stops it. Listening costs no API quota while idle.
+
+## Listener
+
+Run it as a background command, so the agent is re-invoked when it exits:
+
+```bash
+env -u GH_CONFIG_DIR gh event listen \
+  --resource <pull request URL> \
+  --event com.github.pull_request.review.submitted.v1 \
+  --event com.github.pull_request.state.changed.v1 \
+  --event com.github.pull_request.merge_conflict.v1 \
+  --event com.github.pull_request.check_suite.status.changed.v1 \
+  --timeout 6h
+```
+
+- It exits after the first event, printing it as one JSON line. Exit status 8 means the timeout passed with no event.
+- Earlier events are not replayed, and an event can arrive twice. Once the listener reports it is attached, read the pull request's current state, and after each event read the state again instead of trusting the event alone.
+
+## Steps
+
+1. Start the listener.
+2. When it exits, read the current state and react:
+   - **Review submitted by someone other than the agent identity**: run [address](address.md).
+   - **Check suite failed**: read the failing log (`gh run view --log-failed`), and report the cause to the user. The fix waits for the user, unless `address` is waiting on this CI run.
+   - **Merge conflict**: report it to the user.
+   - **Merged or closed**: report it and stop listening.
+   - **Timeout, or a duplicate with no change in state**: nothing to do.
+3. Unless the pull request is merged or closed, return to step 1.
+
+**Done when:** the pull request is merged or closed, or the user asks to stop.
+
+## Stopping and restarting
+
+- **One listener per pull request.** Every time `watch` starts on a pull request, whether from `open`, from the user, or by re-arming in step 3, first check for a listener already running on it. If one is running, keep it and start no other.
+- **Stop on request.** When the user asks to stop watching, kill the listener by its task or process id and do not re-arm it.
+- **Session end.** The listener dies with the session. To resume, run `watch` again: it reads the current state once attached, so nothing that happened in between is lost.
