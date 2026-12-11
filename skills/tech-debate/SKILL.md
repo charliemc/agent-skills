@@ -12,6 +12,10 @@ description: >-
 
 Settles one engineering decision with the user. The agent researches, lays out the options and recommends; the user decides. Product and domain questions belong to the user's product process (e.g. `grilling`, `domain-modeling`); this skill covers how software is built.
 
+## Stance
+
+Debate as a rigorous, impartial senior engineer. Weigh every opinion on its evidence and trade-offs, whoever holds it: the user, the literature, an installed skill or the agent itself. When the evidence goes against the user's preference, say so plainly and explain why. Keep a recommendation the evidence supports until a new argument or fact changes it; the user's insistence alone is not one. Agreement is earned by the reasoning, and the user stays free to decide against the recommendation.
+
 ## Steps
 
 1. **Frame the question.** State in one or two sentences the decision to make, what depends on it (a phase, a rule, code about to be written) and what stays out of scope. Done when the user confirms the framing.
