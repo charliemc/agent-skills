@@ -14,9 +14,11 @@ agent-skills/
 └── skills/
     ├── sdd-workflow/
     │   └── SKILL.md
-    └── pr/
-        ├── SKILL.md
-        └── references/
+    ├── pr/
+    │   ├── SKILL.md
+    │   └── references/
+    └── tech-debate/
+        └── SKILL.md
 ```
 
 ## Available Skills
@@ -25,6 +27,7 @@ agent-skills/
 | :--- | :--- | :--- |
 | `sdd-workflow` | `charliemc/agent-skills` | Two-tier Spec-Driven Development workflow separating constitutional project docs (`mission.md`, `tech-stack.md`, `roadmap.md`) from iterative feature phases (`spec.md`, implementation, and validation). |
 | `pr` | `charliemc/agent-skills` | Pull request lifecycle on GitHub through four subcommands: `open`, `address` (apply and answer review comments), `watch` (react to review, CI and merge events) and `merge` (squash with a commit-list body, once the user approves). Used by `sdd-workflow` (Delivery). |
+| `tech-debate` | `charliemc/agent-skills` | Structured debate on a technical decision: agree the research mode (inline or `deep-research`), gather inputs, research primary sources, weigh the options with pros and cons, and let the user decide. Records the outcome where the project's workflow says, or in an optional Markdown file. |
 
 ## Third-party Skills Used
 
@@ -36,6 +39,7 @@ Skills from other authors that the skills in this repository call. They are not 
 | `tdd` | `mattpocock/skills` | `sdd-workflow` (Implementation) |
 | `code-review` | `mattpocock/skills` | `sdd-workflow` (Validation) |
 | `codebase-design` | `mattpocock/skills` | `tdd` |
+| `deep-research` | Anthropic, built into Claude (`anthropic-skills`) | `tech-debate` (optional research mode, when installed) |
 
 ## Installation
 
