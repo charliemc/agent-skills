@@ -19,7 +19,7 @@ Lightweight, iterative Spec-Driven Development workflow built on human–agent c
 - **Agreements in their natural home:** Record every agreed decision directly in its matching document (`mission.md` for product/domain, `tech-stack.md` for engineering/ADRs, `roadmap.md` for scope/priority, `spec.md` for feature behavior) so future phases inherit the full context. Technical decisions follow [Technical Decisions](#technical-decisions).
 - **Vertical incremental delivery:** Analyze scope as **Functional Blocks**, then implement one small **Feature Phase** (`fp-XX-<name>`) at a time—a single user story or *tracer bullet* vertical slice from spec to validated code.
 - **Ask, never assume:** The user makes every design decision. Before writing a spec or code, list each decision not explicitly agreed (however small: a database constraint, an error format, a CLI flag), briefly explain any unfamiliar concept, give a recommendation, and ask. Never settle a detail alone and report it afterwards.
-- **Surface structural choices:** When planning, name each non-obvious structural choice (a new layer, abstraction, dependency or split), explain why it is or is not needed, and recommend the simplest option that still holds up.
+- **Surface structural choices:** When planning, name each non-obvious structural choice (a new layer, abstraction, dependency or split), explain why it is or is not needed, and recommend the simplest option that still holds up, using the `codebase-design` vocabulary when that skill is installed (deletion test, depth, seams).
 - **Only what is needed now:** Each Feature Phase adds only what its own behavior uses. Anything meant for a later phase goes into that phase's spec, not into the code ahead of time. Temporary tooling stays minimal.
 - **Stop between steps:** After a step the user must review (a spec, a phase, a merge), report the result and stop. Start the next step only when the user says so.
 
@@ -112,14 +112,17 @@ Execute one `fp-XX-<name>` vertical slice through four sequential steps. A **sub
 - **Inputs:** `docs/features/fp-XX-<name>/spec.md` and `docs/constitution/tech-stack.md`.
 - **Steps:**
   1. Identify the technical areas the slice touches (e.g. backend, frontend) and follow each area's implementation skill when installed, plus `tech-stack.md`. The area skill defines how to build and test in that area.
-  2. Build test-first with the `tdd` skill, unless the spec records an agreed exception (e.g. a throwaway prototype).
+  2. Build test-first in a red → green loop, one behavior per cycle, unless the spec records an agreed exception (e.g. a throwaway prototype):
+     - **Red:** write one test for the next behavior and watch it fail for the expected reason. Test through the seams the spec's acceptance criteria name, and ask the user before testing at any other seam (e.g. an internal helper). Take expected values from the spec or a known literal, independent of how the code computes them.
+     - **Green:** write just enough code to pass it, then start the next cycle.
+     - Refactoring belongs to Validation step 1, outside the loop.
 - **Done when:** Every acceptance criterion in `spec.md` is implemented end-to-end across the slice with passing tests and code that follows the project's technical conventions.
 
 ### 3. Validation
 
 Validation scales with project maturity:
 
-1. **Code review:** Review the implementation with the `code-review` skill, against `spec.md` and the project's technical conventions.
+1. **Code review:** Review the implementation with the `code-review` skill, against `spec.md` and the project's technical conventions. Present every finding to the user with a recommendation, then apply each one the user accepts in its own commit (`refactor:` for a structural change), keeping the tests green.
 2. **Test suite:** Run the full unit and integration test suite and verify every test passes.
 3. **Local end-to-end check** *(once a minimal end-to-end flow exists)*: Boot the application/services locally and verify the complete flow end-to-end.
 4. **Closing updates:** On the phase branch, update `roadmap.md` with the phase (or sub-phase) status and any priority, scope, or dependency adjustments for upcoming phases. Propagate newly discovered business rules or domain terms into `mission.md`, and new technical constraints or ADRs into `tech-stack.md`.
@@ -154,19 +157,15 @@ The workflow calls these skills at the steps named above. If one is missing, tel
 | Stage | Skill | Source |
 | :--- | :--- | :--- |
 | Constitution, Specification | `grilling` | `mattpocock/skills` |
-| Implementation | `tdd` | `mattpocock/skills` |
 | Validation | `code-review` | `mattpocock/skills` |
 | Technical Decisions | `tech-debate` | `charliemc/agent-skills` |
 | Delivery | `pr` | `charliemc/agent-skills` |
-| *Dependency of `tdd`* | `codebase-design` | `mattpocock/skills` |
 
 Install them globally:
 
 ```bash
 npx skills add mattpocock/skills --skill grilling -g
-npx skills add mattpocock/skills --skill tdd -g
 npx skills add mattpocock/skills --skill code-review -g
-npx skills add mattpocock/skills --skill codebase-design -g
 npx skills add charliemc/agent-skills --skill pr -g
 npx skills add charliemc/agent-skills --skill tech-debate -g
 ```

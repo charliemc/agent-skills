@@ -36,9 +36,8 @@ Skills from other authors that the skills in this repository call. They are not 
 | Skill | Source | Used by |
 | :--- | :--- | :--- |
 | `grilling` | `mattpocock/skills` | `sdd-workflow` (Constitution, Specification) |
-| `tdd` | `mattpocock/skills` | `sdd-workflow` (Implementation) |
 | `code-review` | `mattpocock/skills` | `sdd-workflow` (Validation) |
-| `codebase-design` | `mattpocock/skills` | `tdd` |
+| `codebase-design` | `mattpocock/skills` | `sdd-workflow` (Surface structural choices, optional, when installed) |
 | `deep-research` | Anthropic, built into Claude (`anthropic-skills`) | `tech-debate` (optional research mode, when installed) |
 
 ## Installation
@@ -58,7 +57,7 @@ npx skills add charliemc/agent-skills --skill sdd-workflow -g
 Install the third-party skills they use:
 
 ```bash
-npx skills add mattpocock/skills --skill grilling tdd code-review codebase-design -g
+npx skills add mattpocock/skills --skill grilling code-review codebase-design -g
 ```
 
 Without `-a`, the CLI installs for the agents it detects, or the ones you picked last time. Pass `-a` to choose them: one or more separated by spaces (`-a claude-code antigravity`), or `-a '*'` for every supported agent.
