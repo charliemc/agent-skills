@@ -16,7 +16,7 @@ Green CI alone, or an approval from the agent identity, is never a request to me
    If a gate fails, including a pull request with no checks at all, report it and stop.
 2. **Build the squash message.** Follow the squash format in `CONTRIBUTING.md` when it defines one. Otherwise, by default:
    - subject: the pull request title followed by ` (#<number>)`;
-   - body: one `- <subject>` line per branch commit, in order, from `gh pr view --json commits`.
+   - body: one `- <subject>` line per branch commit, in order, read from the REST API: `gh api repos/{owner}/{repo}/pulls/<number>/commits --paginate --jq '.[].commit.message | split("\n")[0]'`. Do not use `gh pr view --json commits`: its `messageHeadline` cuts long subjects with `…`.
 3. **Merge** with `gh pr merge <number> --squash --subject ... --body-file - --delete-branch`. This deletes the remote and local branch.
 4. **Update the default branch**: switch to it, `git pull --ff-only`, and `git fetch --prune`. Delete the local branch if it is still there.
 5. **Check the roadmap**: when `docs/constitution/roadmap.md` exists, confirm it marks the merged phase as done. Report a mismatch to the user; leave the file untouched.
